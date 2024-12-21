@@ -1,7 +1,3 @@
-Welcome to the canable2-fw wiki!
-
-aaa
-
 `CMD | IMPLEMENTED | SYNTAX               | DESCRIPTION`
 `------------------------------------------------------------------------------------------------------------`
 `'S' |   YES+      |   Sn[CR]               Setup with standard CAN bit-rates where n is 0-8.`

@@ -42,3 +42,13 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
     |       |                        | Z2 Reserved
 'Q' | TODO  |   Qn[CR]               | Auto Startup feature (from power on). 
 ```
+Note: CAN FD message lengths are coded as follows (expressed in hexadecimal):
+
+`0-8`: Same as data length
+`9`: Length = 12
+`A`: Length = 16
+`B`: Length = 20
+`C`: Length = 24
+`D`: Length = 32
+`E`: Length = 48
+`F`: Length = 64

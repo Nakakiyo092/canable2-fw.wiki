@@ -11,19 +11,23 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
 'Y' | YES+  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-5.
     |       |                        | Y0 500Kbps         Y2 2Mbps           Y4 4Mbps
     |       |                        | Y1 1Mbps           Y3 3Mbps           Y5 5Mbps
-'Y' | TODO  |   y?[CR]               | Setup with XXX CAN bit-rates 
+'Y' | TODO  |   y?[CR]               | Setup with XXX CAN bit-rates.
     |       |                        | where xx and yy is a hex value.
 'O' | YES   |   O[CR]                | Open the CAN channel in normal mode.
     |       |                        | Both sending & receiving are enabled.
 'L' | TODO  |   L[CR]                | Open the CAN channel in listen only mode.
     |       |                        | Only receiving is enabled.
 'C' | YES   |   C[CR]                | Close the CAN channel.
-'t' | YES   |   tiiildd...[CR]       | Transmit a standard (11bit) data frame.
-'T' | YES   |   Tiiiiiiiildd...[CR]  | Transmit an extended (29bit) data frame
 'r' | YES   |   riiil[CR]            | Transmit an standard (11bit) remote frame.
 'R' | YES   |   Riiiiiiiil[CR]       | Transmit an extended (29bit) remote frame.
-'P' |  -    |   P[CR]                | Poll incomming FIFO for CAN frames (single poll)
-'A' |  -    |   A[CR]                | Polls incomming FIFO for CAN frames (all pending frames)
+'t' | YES   |   tiiildd...[CR]       | Transmit a standard (11bit) classical data frame.
+'T' | YES   |   Tiiiiiiiildd...[CR]  | Transmit an extended (29bit) classical data frame.
+'d' | YES   |   diiildd...[CR]       | Transmit a standard (11bit) CAN FD data frame with BRS.
+'D' | YES   |   Diiiiiiiildd...[CR]  | Transmit an extended (29bit) CAN FD data frame with BRS.
+'b' | YES   |   biiildd...[CR]       | Transmit a standard (11bit) CAN FD data frame without BRS.
+'B' | YES   |   Biiiiiiiildd...[CR]  | Transmit an extended (29bit) CAN FD data frame without BRS.
+'P' |  -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
+'A' |  -    |   A[CR]                | Polls incoming FIFO for CAN frames (all pending frames).
 'F' | TODO  |   F[CR]                | Read Status Flags.
 'X' |  -    |   Xn[CR]               | Sets Auto Poll/Send ON/OFF for received frames.
 'W' | TODO  |   Wn[CR]               | Filter mode setting.

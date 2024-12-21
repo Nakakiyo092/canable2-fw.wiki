@@ -1,30 +1,38 @@
 ```
-CMD | IMPLEMENTED | SYNTAX               | DESCRIPTION
-------------------------------------------------------------------------------------------------------------
-'S' |   YES+      |   Sn[CR]               Setup with standard CAN bit-rates where n is 0-8.
-    |             |                        S0 10Kbit          S4 125Kbit         S8 1Mbit
-    |             |                        S1 20Kbit          S5 250Kbit         S9 83.3Kbit
-    |             |                        S2 50Kbit          S6 500Kbit
-    |             |                        S3 100Kbit         S7 800Kbit
-'s' |    -        |   sxxyy[CR]            Setup with BTR0/BTR1 CAN bit-rates where xx and yy is a hex value.
-'O' |   YES       |   O[CR]                Open the CAN channel in normal mode (sending & receiving).
-'L' |   YES       |   L[CR]                Open the CAN channel in listen only mode (receiving).
-'C' |   YES       |   C[CR]                Close the CAN channel.
-'t' |   YES       |   tiiildd...[CR]       Transmit a standard (11bit) CAN frame.
-'T' |   YES       |   Tiiiiiiiildd...[CR]  Transmit an extended (29bit) CAN frame
-'r' |   YES       |   riiil[CR]            Transmit an standard RTR (11bit) CAN frame.
-'R' |   YES       |   Riiiiiiiil[CR]       Transmit an extended RTR (29bit) CAN frame.
-'P' |   YES       |   P[CR]                Poll incomming FIFO for CAN frames (single poll)
-'A' |   YES       |   A[CR]                Polls incomming FIFO for CAN frames (all pending frames)
-'F' |   YES+      |   F[CR]                Read Status Flags.
-'X' |   YES       |   Xn[CR]               Sets Auto Poll/Send ON/OFF for received frames.
-'W' |    -        |   Wn[CR]               Filter mode setting. By default CAN232 works in dual filter mode (0) and is backwards compatible with previous CAN232 versions.
-'M' |    -        |   Mxxxxxxxx[CR]        Sets Acceptance Code Register (ACn Register of SJA1000). // we use MCP2515, not supported
-'m' |    -        |   mxxxxxxxx[CR]        Sets Acceptance Mask Register (AMn Register of SJA1000). // we use MCP2515, not supported
-'U' |   YES       |   Un[CR]               Setup UART with a new baud rate where n is 0-6.
-'V' |   YES       |   v[CR]                Get Version number of both CAN232 hardware and software
-'v' |   YES       |   V[CR]                Get Version number of both CAN232 hardware and software
-'N' |   YES       |   N[CR]                Get Serial number of the CAN232.
-'Z' |   YES+      |   Zn[CR]               Sets Time Stamp ON/OFF for received frames only. EXTENSION to LAWICEL: Z2 - millis() timestamp w/o standard 60000ms cycle
-'Q' |   YES  todo |   Qn[CR]               Auto Startup feature (from power on). 
+CMD | IMPL. | SYNTAX                 | DESCRIPTION
+----------------------------------------------------------------------------------------------------
+'S' | YES+  |   Sn[CR]               | Setup with CAN nominal bit-rates where n is 0-9.
+    |       |                        | S0 10Kbps          S4 125Kbps         S8 1Mbps
+    |       |                        | S1 20Kbps          S5 250Kbps         S9 83.3Kbps
+    |       |                        | S2 50Kbps          S6 500Kbps
+    |       |                        | S3 100Kbps         S7 750Kbps
+'s' |  -    |   sxxyy[CR]            | Setup with BTR0/BTR1 CAN bit-rates 
+    |       |                        | where xx and yy is a hex value.
+'Y' | YES+  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-5.
+    |       |                        | Y0 500Kbps         Y2 2Mbps           Y4 4Mbps
+    |       |                        | Y1 1Mbps           Y3 3Mbps           Y5 5Mbps\
+'Y' | TODO  |   y?[CR]               | Setup with XXX CAN bit-rates 
+    |       |                        | where xx and yy is a hex value.
+'O' | YES   |   O[CR]                | Open the CAN channel in normal mode.
+    |       |                        | Both sending & receiving are enabled.
+'L' | TODO  |   L[CR]                | Open the CAN channel in listen only mode.
+    |       |                        | Only receiving is enabled.
+'C' | YES   |   C[CR]                | Close the CAN channel.
+'t' | YES   |   tiiildd...[CR]       | Transmit a standard (11bit) data frame.
+'T' | YES   |   Tiiiiiiiildd...[CR]  | Transmit an extended (29bit) data frame
+'r' | YES   |   riiil[CR]            | Transmit an standard (11bit) remote frame.
+'R' | YES   |   Riiiiiiiil[CR]       | Transmit an extended (29bit) remote frame.
+'P' |  -    |   P[CR]                | Poll incomming FIFO for CAN frames (single poll)
+'A' |  -    |   A[CR]                | Polls incomming FIFO for CAN frames (all pending frames)
+'F' | TODO  |   F[CR]                | Read Status Flags.
+'X' |  -    |   Xn[CR]               | Sets Auto Poll/Send ON/OFF for received frames.
+'W' | TODO  |   Wn[CR]               | Filter mode setting.
+'M' | TODO  |   Mxxxxxxxx[CR]        | Sets Acceptance Code Register (ACn Register of SJA1000).
+'m' | TODO  |   mxxxxxxxx[CR]        | Sets Acceptance Mask Register (AMn Register of SJA1000).
+'U' |  -    |   Un[CR]               | Setup UART with a new baud rate where n is 0-6.
+'V' | MOD.  |   V[CR]                | Get software version information.
+'N' | TODO  |   N[CR]                | Get Serial number of the hardware.
+'Z' | TODO  |   Zn[CR]               | Sets Time Stamp ON/OFF for received frames only.
+    |       |                        | Z2 Reserved
+'Q' | TODO  |   Qn[CR]               | Auto Startup feature (from power on). 
 ```

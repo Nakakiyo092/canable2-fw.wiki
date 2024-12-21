@@ -30,7 +30,7 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
 'M' | TODO  |   Mxxxxxxxx[CR]        | Sets Acceptance Code Register (ACn Register of SJA1000).
 'm' | TODO  |   mxxxxxxxx[CR]        | Sets Acceptance Mask Register (AMn Register of SJA1000).
 'U' |  -    |   Un[CR]               | Setup UART with a new baud rate where n is 0-6.
-'V' | MOD.  |   V[CR]                | Get software version information.
+'V' | YES+  |   V[CR]                | Get software version information.
 'N' | TODO  |   N[CR]                | Get Serial number of the hardware.
 'Z' | TODO  |   Zn[CR]               | Sets Time Stamp ON/OFF for received frames only.
     |       |                        | Z2 Reserved

@@ -33,6 +33,8 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
 'V' | YES+  |   V[CR]                | Get software version information.
 'N' | TODO  |   N[CR]                | Get Serial number of the hardware.
 'Z' | TODO  |   Zn[CR]               | Sets Time Stamp ON/OFF for received frames only.
+    |       |                        | Z0 No timestamp
+    |       |                        | Z1 Reserved
     |       |                        | Z2 Reserved
 'Q' | TODO  |   Qn[CR]               | Auto Startup feature (from power on). 
 ```

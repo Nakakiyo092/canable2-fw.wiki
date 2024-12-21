@@ -18,14 +18,14 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
 'L' | TODO  |   L[CR]                | Open the CAN channel in listen only mode.
     |       |                        | Only receiving is enabled.
 'C' | YES   |   C[CR]                | Close the CAN channel.
-'r' | YES   |   riiil[CR]            | Transmit an standard (11bit) remote frame.
-'R' | YES   |   Riiiiiiiil[CR]       | Transmit an extended (29bit) remote frame.
-'t' | YES   |   tiiildd...[CR]       | Transmit a standard (11bit) classical data frame.
-'T' | YES   |   Tiiiiiiiildd...[CR]  | Transmit an extended (29bit) classical data frame.
-'d' | YES   |   diiildd...[CR]       | Transmit a standard (11bit) CAN FD data frame with BRS.
-'D' | YES   |   Diiiiiiiildd...[CR]  | Transmit an extended (29bit) CAN FD data frame with BRS.
-'b' | YES   |   biiildd...[CR]       | Transmit a standard (11bit) CAN FD data frame without BRS.
-'B' | YES   |   Biiiiiiiildd...[CR]  | Transmit an extended (29bit) CAN FD data frame without BRS.
+'r' | YES   |   rIIIL[CR]            | Transmit an standard (11bit) remote frame.
+'R' | YES   |   RIIIIIIIIL[CR]       | Transmit an extended (29bit) remote frame.
+'t' | YES   |   tIIILDD...[CR]       | Transmit a standard (11bit) classical data frame.
+'T' | YES   |   TIIIIIIIILDD...[CR]  | Transmit an extended (29bit) classical data frame.
+'d' | YES   |   dIIILDD...[CR]       | Transmit a standard (11bit) CAN FD data frame with BRS.
+'D' | YES   |   DIIIIIIIILDD...[CR]  | Transmit an extended (29bit) CAN FD data frame with BRS.
+'b' | YES   |   bIIILDD...[CR]       | Transmit a standard (11bit) CAN FD data frame without BRS.
+'B' | YES   |   BIIIIIIIILDD...[CR]  | Transmit an extended (29bit) CAN FD data frame without BRS.
 'P' |  -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
 'A' |  -    |   A[CR]                | Polls incoming FIFO for CAN frames (all pending frames).
 'F' | TODO  |   F[CR]                | Read Status Flags.
@@ -42,7 +42,12 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
     |       |                        | Z2 Reserved
 'Q' | TODO  |   Qn[CR]               | Auto Startup feature (from power on). 
 ```
-Note: CAN FD message lengths are coded as follows (expressed in hexadecimal):
+Where `II...`, `L` and `DD...` stands for (expressed in hexadecimal):
+- `II...`: CAN ID
+- `L`: DLC
+- `DD...`: Data byte(s)
+
+DLC (Data length code):
 - `0-8`: Same as data length
 - `9`: Length = 12
 - `A`: Length = 16

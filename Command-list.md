@@ -8,10 +8,10 @@ CMD | IMPL. | SYNTAX                 | DESCRIPTION
     |       |                        | S3 100Kbps         S7 750Kbps
 's' |  -    |   sxxyy[CR]            | Setup with BTR0/BTR1 CAN bit-rates 
     |       |                        | where xx and yy is a hex value.
-'Y' | YES+  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-5.
+'Y' | TODO  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-5.
     |       |                        | Y0 500Kbps         Y2 2Mbps           Y4 4Mbps
     |       |                        | Y1 1Mbps           Y3 3Mbps           Y5 5Mbps
-'Y' | TODO  |   y?[CR]               | Setup with XXX CAN bit-rates.
+'y' | TODO  |   y?[CR]               | Setup with XXX CAN bit-rates.
     |       |                        | where xx and yy is a hex value.
 'O' | YES   |   O[CR]                | Open the CAN channel in normal mode.
     |       |                        | Both sending & receiving are enabled.

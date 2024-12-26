@@ -2,7 +2,9 @@ LAWICEL
 * https://www.canusb.com/products/can232/
 * https://www.canusb.com/products/canusb/
 
-
+NXP
+* https://www.nxp.com/docs/en/data-sheet/SJA1000.pdf
 
 STMicroelectronics
 * https://www.st.com/en/embedded-software/stm32cubeg4.html?form=MG0AV3#documentation
+UM2570

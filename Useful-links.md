@@ -1,5 +1,5 @@
 VECTOR
-https://cdn.vector.com/cms/content/know-how/VJ/PDF/For_Beginners_CAN_CANFD.pdf (JP)
+* https://cdn.vector.com/cms/content/know-how/VJ/PDF/For_Beginners_CAN_CANFD.pdf (JP)
 
 LAWICEL
 * https://www.canusb.com/products/can232/

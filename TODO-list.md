@@ -1,5 +1,5 @@
 # Step1: CAN232 + CANUSB - SJA1000
-* `K` for debug mode (non-standard)
+* Some debug mode (non-standard)
 * `L` to set silent mode
 * `F` to check status
 * `Z` to add timestamp

@@ -11,3 +11,6 @@ NXP
 STMicroelectronics
 * https://www.st.com/en/embedded-software/stm32cubeg4.html?form=MG0AV3#documentation
 UM2570
+* https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1/documentation.html
+RM0440
+AN5348

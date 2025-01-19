@@ -45,6 +45,9 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
     |         |                        | Z1 Millisecond timestamp
     |         |                        | Z2 Reserved
 'Q' |   TODO  |   Qn[CR]               | Auto Startup feature (from power on). 
+    |         |                        | Q0 Auto startup off
+    |         |                        | Q1 Auto startup in normal mode
+    |         |                        | Q2 Auto startup in listen only mode
 ```
 Where `II...`, `L` and `DD...` stands for (expressed in hexadecimal):
 - `II...`: CAN ID

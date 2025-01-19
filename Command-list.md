@@ -6,13 +6,13 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
     |         |                        | S1 20Kbps          S4 125Kbps         S7 800Kbps
     |         |                        | S2 50Kbps          S5 250Kbps         S8 1Mbps
 's' |   TODO  |   sDDXXYYZZ[CR]        | Setup CAN bit-rates and bit-timing,
-    |         |                        | where DD, XX, YY and ZZ is a hex value.
+    |         |                        | where DD, XX, YY and ZZ are hex values.
 'Y' |   YES+  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-2, 4, 5, 8.
     |         |                        | Y0 500Kbps         Y3 3Mbps (N/A)     Y6 6Mbps (N/A)
     |         |                        | Y1 1Mbps           Y4 4Mbps           Y7 7Mbps (N/A)
     |         |                        | Y2 2Mbps           Y5 5Mbps           Y8 8Mbps
 'y' |   TODO  |   yDDXXYYZZ[CR]        | Setup CAN bit-rates and bit-timing,
-    |         |                        | where DD, XX, YY and ZZ is a hex value.
+    |         |                        | where DD, XX, YY and ZZ are hex values.
 'O' |   YES   |   O[CR]                | Open the CAN channel in normal mode.
     |         |                        | Both sending & receiving are enabled.
 'L' |   YES   |   L[CR]                | Open the CAN channel in listen only mode.

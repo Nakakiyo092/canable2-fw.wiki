@@ -14,3 +14,6 @@ UM2570
 * https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1/documentation.html
 RM0440
 AN5348
+
+GitHub
+* https://github.com/phryniszak/stm32g-fdcan

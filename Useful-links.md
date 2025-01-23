@@ -16,4 +16,4 @@ RM0440
 AN5348
 
 GitHub
-* https://github.com/phryniszak/stm32g-fdcan
+* https://github.com/phryniszak/stm32g-fdcan Bit timing calculator

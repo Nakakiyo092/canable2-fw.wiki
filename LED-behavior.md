@@ -6,7 +6,7 @@
 
 ### ERROR
 
-* Blue & Green: Constant ON for 5s
+* Blue & Green: Constant ON
 
 ### CAN BUS CLOSED
 

@@ -7,6 +7,7 @@ LAWICEL
 
 NXP
 * https://www.nxp.com/docs/en/data-sheet/SJA1000.pdf
+* https://www.nxp.com/docs/en/application-note/AN97076.pdf
 
 STMicroelectronics
 * https://www.st.com/en/embedded-software/stm32cubeg4.html?form=MG0AV3#documentation

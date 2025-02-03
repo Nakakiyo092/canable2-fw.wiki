@@ -12,3 +12,8 @@
 * `W`, `M` and `m` to set filter
 * `Z` improvement to get tx timestamp
 * `f` to check detailed status (error counter etc.)
+* Not yet - delete micro second
+* Not yet - saitekika
+* Not yet - clean up code
+
+

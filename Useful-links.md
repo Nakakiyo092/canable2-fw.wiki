@@ -1,6 +1,3 @@
-VECTOR
-* https://cdn.vector.com/cms/content/know-how/VJ/PDF/For_Beginners_CAN_CANFD.pdf (JP)
-
 LAWICEL
 * https://www.canusb.com/products/can232/
 * https://www.canusb.com/products/canusb/
@@ -15,6 +12,9 @@ UM2570
 * https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1/documentation.html
 RM0440
 AN5348
+
+VECTOR
+* https://cdn.vector.com/cms/content/know-how/VJ/PDF/For_Beginners_CAN_CANFD.pdf (JP)
 
 GitHub
 * https://phryniszak.github.io/stm32g-fdcan/ Bit timing calculator

@@ -31,16 +31,19 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
 'P' |    -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
 'A' |    -    |   A[CR]                | Polls incoming FIFO for CAN frames (all pending frames).
 'F' |   YES   |   F[CR]                | Read Status Flags.
-'f'
+'f' |   YES+  |   F[CR]                | Read Detailed Status.
 'X' |    -    |   Xn[CR]               | Sets Auto Poll/Send ON/OFF for received frames.
-'W' |   YES+  |   Wn[CR]               | Filter mode setting.
-'M' |   YES   |   Mxxxxxxxx[CR]        | Sets Acceptance Code Register (ACn Register of SJA1000).
-'m' |   YES   |   mxxxxxxxx[CR]        | Sets Acceptance Mask Register (AMn Register of SJA1000).
+'W' |   YES   |   Wn[CR]               | Filter mode setting.
+    |         |                        | W0 Dual filter mode (N/A)
+    |         |                        | W1 Single filter mode (N/A)
+    |    +    |                        | W2 Simple filter mode
+'M' |   YES   |   Mxxxxxxxx[CR]        | Sets Acceptance Code Register (ACn Register).
+'m' |   YES   |   mxxxxxxxx[CR]        | Sets Acceptance Mask Register (AMn Register).
 'U' |    -    |   Un[CR]               | Setup UART with a new baud rate where n is 0-6.
-'V' |   YES+  |   V[CR]                | Get software version information.
-'v'
-'I'
-'i'
+'V' |   YES   |   V[CR]                | Get software and hardware version information.
+'v' |   YES+  |   v[CR]                | Get detailed version information.
+'I' |   YES+  |   I[CR]                | Get CAN controller information.
+'i' |   YES+  |   i[CR]                | Get detailed CAN controller information.
 'N' |   YES   |   N[CR]                | Get Serial number of the hardware.
     |    +    |   NXXXX[CR]            | Set Serial number of the hardware to XXXX,
     |         |                        | where the new serial number XXXX a hex value.
@@ -50,7 +53,8 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
     |         |                        | Z0 No timestamp
     |         |                        | Z1 Millisecond timestamp
     |    +    |                        | Z2 Microsecond timestamp
-'z'
+'z' |   YES+  |   zXYZZ[CR]            | Set reporting mechanism
+    |         |                        | where X, Y and ZZ are hex values.
 'Q' |   YES   |   Qn[CR]               | Auto Startup feature (from power on). 
     |         |                        | Q0 Auto startup off
     |         |                        | Q1 Auto startup in normal mode

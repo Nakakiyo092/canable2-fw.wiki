@@ -31,7 +31,7 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
 'P' |    -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
 'A' |    -    |   A[CR]                | Polls incoming FIFO for CAN frames (all pending frames).
 'F' |   YES   |   F[CR]                | Read Status Flags.
-'f' |   YES+  |   F[CR]                | Read Detailed Status.
+'f' |   YES+  |   f[CR]                | Read Detailed Status.
 'X' |    -    |   Xn[CR]               | Sets Auto Poll/Send ON/OFF for received frames.
 'W' |   YES   |   Wn[CR]               | Filter mode setting.
     |         |                        | W0 Dual filter mode (N/A)

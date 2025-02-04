@@ -94,12 +94,12 @@ This command is only active if the CAN channel is closed.
 - YY    Time seg2 value in hex (1 - 128)
 - ZZ    Sync jump width value in hex (1 - 128)
 
-### Example:
+Example:
 - s01010101[CR]
 
 Setup CANFD nominal phase to TODO.
 
-### Return:
+Return:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -115,12 +115,12 @@ This command is only active if the CAN channel is closed.
 - Y5    5Mbps
 - Y8    8Mbps
 
-### Example:
+Example:
 - Y2[CR]
 
 Setup CANFD data phase to 2Mbps.
 
-### Return:
+Return:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -135,12 +135,12 @@ This command is only active if the CAN channel is closed.
 - ZZ    Sync jump width value in hex (1 - 16)
 
 
-### Example:
+Example:
 - y01010101[CR]
 
 Setup CANFD data phase to TODO.
 
-### Return:
+Return:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -158,7 +158,7 @@ Open the channel, green LED is turned OFF.
 
 Same as CAN232
 
-### Example:
+Example:
 - L[CR]
 
 Open the channel, green LED is turned OFF.
@@ -168,7 +168,7 @@ Open the channel, green LED is turned OFF.
 
 Same as CAN232
 
-### Example:
+Example:
 - C[CR]
 
 Close the channel, green LED is turned ON.
@@ -236,12 +236,12 @@ Any stored error flag will turn both green and blue LED to constant on.
 Read detailed status.
 This command is only active if the CAN channel is open.
 
-### Example:
+Example:
 - `f[CR]`
 
 Read detailed status.
 
-### Returns:
+Returns:
 `f:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -277,12 +277,12 @@ Same as CAN232
 Get detailed version information.
 This command is active always.
 
-### Example:
+Example:
 - `v[CR]`
 
 Get detailed version information.
 
-### Returns:
+Returns:
 `v:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -291,12 +291,12 @@ Get detailed version information.
 Get CAN controller information.
 This command is active always.
 
-### Example:
+Example:
 - `I[CR]`
 
 Get detailed CAN controller information.
 
-### Returns:
+Returns:
 `IXYZZ` and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR, where X is 
 
 - `X`: Protocol (2 = ISO-CANFD)
@@ -309,12 +309,12 @@ Get detailed CAN controller information.
 Get detailed CAN controller information.
 This command is active always.
 
-### Example:
+Example:
 - `i[CR]`
 
 Get detailed CAN controller information.
 
-### Returns:
+Returns:
 `i:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -322,22 +322,22 @@ Get detailed CAN controller information.
 
 Get or set serial number of the device.
 
-### Example 1:
+Example 1:
 - `N[CR]`
 
 Get serial number.
 This command is active always.
 
-### Returns 1:
+Returns 1:
 `N`, 4 bytes serial number and CR (Ascii 13) for OK (ex. `NA123[CR]`) or BELL (Ascii 7) for ERROR.
 
-### Example 2:
+Example 2:
 - `NA123[CR]`
 
 Set serial number to `A123`.
 Digits 1-9 and letters A-F can be used for serial number.
 
-### Returns 2:
+Returns 2:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -349,18 +349,18 @@ Sets timestamp on/off for received frames only.
 - `Z1`: Milli second timestamp (Reset to 0 at maximum 0xEA60 ms = 60,000 ms)
 - `Z2`: Micro second timestamp (Reset to 0 at maximum 0xFFFFFFFF us ~ 1 hour)
 
-### Example 1:
+Example 1:
 - `Z0[CR]`
 
 Turn off the time stamp feature (default).
 
-### Example 2:
+Example 2:
 - `Z2[CR]`
 
 Turn on the micro second time stamp feature (default).
 Four bytes time stamp (MAX: 0xFFFFFFFF) is attached behind data bytes of the frame.
 
-### Returns:
+Returns:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -372,12 +372,12 @@ Setup the reporting mechanism.
 - `Y`: Reserved
 - `ZZ`: bit4 - ESI, bit1 - Tx event, bit0 - Rx frame
 
-### Example 1:
+Example 1:
 - `z0001[CR]`
 
 Turn on Rx frame reporting without time stamp or ESI (default).
 
-### Example 2:
+Example 2:
 - `z1012[CR]`
 
 Turn on Tx event with milli second time stamp and ESI.
@@ -385,7 +385,7 @@ ESI bit is placed behind time stamp and `0` is used for error active and `1` for
 No Rx frame is reported in this setting.
 
 
-### Returns:
+Returns:
 CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
@@ -393,7 +393,7 @@ CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 Same as CAN232
 
-### Note:
+Note:
 Settings for bit-rates (`S`, `s`, `Y` and `y`), filter (`W`, `M` and `m`) and report (`Z` and `z`) is recorded in non-volatile memory and automatically applied on every power on.
 
 

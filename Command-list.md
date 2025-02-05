@@ -3,67 +3,65 @@
 ```
 CMD | SUPPORT | SYNTAX                 | DESCRIPTION
 ----------------------------------------------------------------------------------------------------
-'S' |   YES   |   Sn[CR]               | Setup with CAN nominal bit-rates where n is 0-8.
+'S' |   YES   |   Sn[CR]               | Setup with CANFD nominal bit-rates where n is 0-8.
     |         |                        | S0 10Kbps          S3 100Kbps         S6 500Kbps
     |         |                        | S1 20Kbps          S4 125Kbps         S7 800Kbps
     |         |                        | S2 50Kbps          S5 250Kbps         S8 1Mbps
-'s' |   YES+  |   sDDXXYYZZ[CR]        | Setup CAN bit-rates and bit-timing,
-    |         |                        | where DD, XX, YY and ZZ are hex values.
-'Y' |   YES+  |   Yn[CR]               | Setup with CAN data bit-rates where n is 0-2, 4, 5, 8.
+'s' |   YES+  |   sddxxyyzz[CR]        | Setup CANFD nominal bit-rates and bit-timing,
+    |         |                        | where dd, xx, yy and zz are hex values.
+'Y' |   YES+  |   Yn[CR]               | Setup with CANFD data bit-rates where n is 0-2, 4, 5, 8.
     |         |                        | Y0 500Kbps         Y3 3Mbps (N/A)     Y6 6Mbps (N/A)
     |         |                        | Y1 1Mbps           Y4 4Mbps           Y7 7Mbps (N/A)
     |         |                        | Y2 2Mbps           Y5 5Mbps           Y8 8Mbps
-'y' |   YES+  |   yDDXXYYZZ[CR]        | Setup CAN bit-rates and bit-timing,
-    |         |                        | where DD, XX, YY and ZZ are hex values.
-'O' |   YES   |   O[CR]                | Open the CAN channel in normal mode.
+'y' |   YES+  |   yddxxyyzz[CR]        | Setup CANFD data bit-rates and bit-timing,
+    |         |                        | where dd, xx, yy and zz are hex values.
+'O' |   YES   |   O[CR]                | Open the CANFD channel in normal mode.
     |         |                        | Both sending & receiving are enabled.
-'L' |   YES   |   L[CR]                | Open the CAN channel in listen only mode.
+'L' |   YES   |   L[CR]                | Open the CANFD channel in listen only mode.
     |         |                        | Only receiving is enabled.
-'C' |   YES   |   C[CR]                | Close the CAN channel.
-'r' |   YES   |   rIIIL[CR]            | Transmit an standard (11bit) remote frame.
-'R' |   YES   |   RIIIIIIIIL[CR]       | Transmit an extended (29bit) remote frame.
-'t' |   YES   |   tIIILDD...[CR]       | Transmit a standard (11bit) classical data frame.
-'T' |   YES   |   TIIIIIIIILDD...[CR]  | Transmit an extended (29bit) classical data frame.
-'d' |   YES+  |   dIIILDD...[CR]       | Transmit a standard (11bit) CAN FD data frame with BRS.
-'D' |   YES+  |   DIIIIIIIILDD...[CR]  | Transmit an extended (29bit) CAN FD data frame with BRS.
-'b' |   YES+  |   bIIILDD...[CR]       | Transmit a standard (11bit) CAN FD data frame without BRS.
-'B' |   YES+  |   BIIIIIIIILDD...[CR]  | Transmit an extended (29bit) CAN FD data frame without BRS.
+'C' |   YES   |   C[CR]                | Close the CANFD channel.
+'r' |   YES   |   riiil[CR]            | Transmit a base (11bit) remote frame.
+'R' |   YES   |   Riiiiiiiil[CR]       | Transmit an extended (29bit) remote frame.
+'t' |   YES   |   tiiildd...[CR]       | Transmit a classical base (11bit) data frame.
+'T' |   YES   |   Tiiiiiiiildd...[CR]  | Transmit a classical extended (29bit) data frame.
+'d' |   YES+  |   diiildd...[CR]       | Transmit a FD base (11bit) data frame without bit rate switch.
+'D' |   YES+  |   Diiiiiiiildd...[CR]  | Transmit a FD extended (29bit) data frame without bit rate switch.
+'b' |   YES+  |   biiildd...[CR]       | Transmit a FD base (11bit) data frame with bit rate switch.
+'B' |   YES+  |   Biiiiiiiildd...[CR]  | Transmit a FD extended (29bit) data frame with bit rate switch.
 'P' |    -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
-'A' |    -    |   A[CR]                | Polls incoming FIFO for CAN frames (all pending frames).
-'F' |   YES   |   F[CR]                | Read Status Flags.
-'f' |   YES+  |   f[CR]                | Read Detailed Status.
+'A' |    -    |   A[CR]                | Poll incoming FIFO for CAN frames (all pending frames).
+'F' |   YES   |   F[CR]                | Read status flags.
+'f' |   YES+  |   f[CR]                | Read detailed status.
 'X' |    -    |   Xn[CR]               | Sets Auto Poll/Send ON/OFF for received frames.
 'W' |   YES   |   Wn[CR]               | Filter mode setting.
     |         |                        | W0 Dual filter mode (N/A)
     |         |                        | W1 Single filter mode (N/A)
     |    +    |                        | W2 Simple filter mode
-'M' |   YES   |   Mxxxxxxxx[CR]        | Sets Acceptance Code Register (ACn Register).
-'m' |   YES   |   mxxxxxxxx[CR]        | Sets Acceptance Mask Register (AMn Register).
+'M' |   YES   |   Mxxxxxxxx[CR]        | Set Acceptance Code Register (ACn Register).
+'m' |   YES   |   mxxxxxxxx[CR]        | Set Acceptance Mask Register (AMn Register).
 'U' |    -    |   Un[CR]               | Setup UART with a new baud rate where n is 0-6.
-'V' |   YES   |   V[CR]                | Get software and hardware version information.
+'V' |   YES   |   V[CR]                | Get software and hardware version number.
 'v' |   YES+  |   v[CR]                | Get detailed version information.
-'I' |   YES+  |   I[CR]                | Get CAN controller information.
-'i' |   YES+  |   i[CR]                | Get detailed CAN controller information.
-'N' |   YES   |   N[CR]                | Get Serial number of the hardware.
-    |    +    |   NXXXX[CR]            | Set Serial number of the hardware to XXXX,
-    |         |                        | where the new serial number XXXX a hex value.
-'Z' |   YES   |   Zn[CR]               | Sets Time Stamp ON/OFF for received frames only.
-    |         |                        | The time stamp setting is stored in NVM by Q command.
-    |         |                        | The Z command itself does not write NVM.
+'I' |   YES+  |   I[CR]                | Get CANFD controller information.
+'i' |   YES+  |   i[CR]                | Get detailed CANFD controller information.
+'N' |   YES   |   N[CR]                | Get serial number of the hardware.
+    |    +    |   Nxxxx[CR]            | Set serial number of the hardware to xxxx,
+    |         |                        | where the new serial number xxxx is a hex value.
+'Z' |   YES   |   Zn[CR]               | Set time stamp ON/OFF for received frames only.
     |         |                        | Z0 No timestamp
     |         |                        | Z1 Millisecond timestamp
     |    +    |                        | Z2 Microsecond timestamp
-'z' |   YES+  |   zXYZZ[CR]            | Set reporting mechanism
-    |         |                        | where X, Y and ZZ are hex values.
-'Q' |   YES   |   Qn[CR]               | Auto Startup feature (from power on). 
+'z' |   YES+  |   zxyzz[CR]            | Set the reporting mechanism.
+    |         |                        | where x, y and zz are hex values.
+'Q' |   YES   |   Qn[CR]               | Set auto startup feature ON/OFF (from power on). 
     |         |                        | Q0 Auto startup off
     |         |                        | Q1 Auto startup in normal mode
     |         |                        | Q2 Auto startup in listen only mode
 ```
-Where `II...`, `L` and `DD...` stands for (expressed in hexadecimal):
-- `II...`: CAN ID
-- `L`: DLC
-- `DD...`: Data byte(s)
+Where `ii...`, `l` and `dd...` stands for (expressed in hexadecimal):
+- `ii...`: CAN ID
+- `l`: DLC
+- `dd...`: Data byte(s)
 
 DLC (Data length code):
 - `0-8`: Same as data length
@@ -77,164 +75,247 @@ DLC (Data length code):
 
 
 
+# General rules
+
+All commands to the device must be terminated with CR (Ascii 13) and they are CASE sensitive.
+
+All response from the device is terminated with CR (Ascii 13) except BELL (Ascii 7) for ERROR.
+The hex (hexadecimal) values are expressed with capital letters.
+
+
+
 # Available ASCII commands
 
 
 ## Sn[CR]
-Same as CAN232
+
+Same as CAN232 and CANUSB.
+
+Note:
+- Though bit-rates can be set with this command, it is recommended to use `s` and `y` commands for a proper bit-timing.
 
 
-## sDDXXYYZZ[CR]
+## sddxxyyzz[CR]
 
-Setup CANFD bit-rates and bit-timing for nominal phase, where DD, XX, YY and ZZ are hex values.
-This command is only active if the CAN channel is closed.
+Setup CANFD nominal bit-rates and bit-timing, where `dd`, `xx`, `yy` and `zz` are hex values.
+This command is only active if the CANFD channel is closed.
 
-- DD    Prescaler value in hex (1 - 255)
-- XX    Time seg1 value in hex (1 - 255)
-- YY    Time seg2 value in hex (1 - 128)
-- ZZ    Sync jump width value in hex (1 - 128)
+- `dd`    Prescaler value in hex (01 - FF)
+- `xx`    Time seg1 value in hex (01 - FF)
+- `yy`    Time seg2 value in hex (01 - 80)
+- `zz`    Sync jump width value in hex (01 - 80)
 
 Example:
-- s01010101[CR]
+- `s10460908[CR]`
 
-Setup CANFD nominal phase to TODO.
+Setup CANFD nominal bit-rate to 125kbps and sampling point to 88.75%.
 
-Return:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+This is the default setting when the device is powered on.
+
+Returns:
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## Yn[CR]
 
-Setup CANFD bit-rates for data phase, where n is 0-8.
-This command is only active if the CAN channel is closed.
+Setup CANFD data bit-rates, where `n` is 0-2, 4, 5, 8.
+This command is only active if the CANFD channel is closed.
 
-- Y0    500Kbps
-- Y1    1Mbps
-- Y4    4Mbps
-- Y2    2Mbps
-- Y5    5Mbps
-- Y8    8Mbps
+Note:
+- Though bit-rates can be set with this command, it is recommended to use `s` and `y` commands for a proper bit-timing.
 
-Example:
-- Y2[CR]
-
-Setup CANFD data phase to 2Mbps.
-
-Return:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
-
-
-## yDDXXYYZZ[CR]
-
-Setup CANFD bit-rates and bit-timing for data phase, where DD, XX, YY and ZZ are hex values.
-This command is only active if the CAN channel is closed.
-
-- DD    Prescaler value in hex (1 - 32)
-- XX    Time seg1 value in hex (1 - 32)
-- YY    Time seg2 value in hex (1 - 16)
-- ZZ    Sync jump width value in hex (1 - 16)
-
+- `Y0`    500Kbps
+- `Y1`    1Mbps
+- `Y2`    2Mbps
+- `Y4`    4Mbps
+- `Y5`    5Mbps
+- `Y8`    8Mbps
 
 Example:
-- y01010101[CR]
+- `Y2[CR]`
 
-Setup CANFD data phase to TODO.
+Setup CANFD data bit-rate to 2Mbps.
 
 Return:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+
+
+## yddxxyyzz[CR]
+
+Setup CANFD data bit-rates and bit-timing, where `dd`, `xx`, `yy` and `zz` are hex values.
+This command is only active if the CAN channel is closed.
+
+- `dd`    Prescaler value in hex (01 - 20)
+- `xx`    Time seg1 value in hex (01 - 20)
+- `yy`    Time seg2 value in hex (01 - 10)
+- `zz`    Sync jump width value in hex (01 - 10)
+
+
+Example:
+- `y021E0908[CR]`
+
+Setup CANFD data bit-rate to 2Mbps and sampling point to 77.50%.
+
+Returns:
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## O[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB.
 
-### Example:
-- O[CR]
+Example:
+- `O[CR]`
 
 Open the channel, green LED is turned OFF.
 
 
 ## L[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB.
 
 Example:
-- L[CR]
+- `L[CR]`
 
 Open the channel, green LED is turned OFF.
 
 
 ## C[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB
 
 Example:
-- C[CR]
+- `C[CR]`
 
 Close the channel, green LED is turned ON.
 
 
-## rIIILDD...[CR]
+## riiil[CR]
 
-Same as CAN232
+Transmit a base (11bit) remote frame.
+This command is only active if the device is open in normal mode.
 
+* `iii`   Identifier in hex (000 - 7FF)
+* `l`     Data length code in hex (0 - F)
 
-## RIIIIIIILDD...[CR]
+Example: 
+- `r100F[CR]`
 
-Same as CAN232
+Sends a CAN remote frame with ID = 0x100 and DLC = F (64bytes).
 
+Returns:
+- `z[CR]` for OK or BELL (Ascii 7) for ERROR.
 
-## tIIILDD...[CR]
+## Riiiiiiiil[CR]
 
-Same as CAN232
+Transmit a extended (29bit) remote frame.
+This command is only active if the device is open in normal mode.
 
+* `iiiiiiii`   Identifier in hex (00000000 - 1FFFFFFF)
+* `l`     Data length code in hex (0 - F)
 
-## TIIIIIIILDD...[CR]
+Example: 
+- `R00000100F[CR]`
 
-Same as CAN232
+Sends a CAN remote frame with ID = 0x00000100 and DLC = F (64bytes).
 
-
-## dIIILDD...[CR]
-
-Transmit a standard CAN FD frame with BRS off.
-
-
-## DIIIIIIILDD...[CR]
-
-Transmit a extended CAN FD frame with BRS off.
-
-
-## bIIILDD...[CR]
-
-Transmit a standard CAN FD frame with BRS on.
+Returns:
+- `Z[CR]` for OK or BELL (Ascii 7) for ERROR.
 
 
-## BIIIIIIILDD...[CR]
+## tiiildd...[CR]
 
-Transmit a extended CAN FD frame with BRS on.
+Same as CAN232 and CANUSB.
+
+
+## Tiiiiiiiildd...[CR]
+
+Same as CAN232 and CANUSB.
+
+
+## diiildd...[CR]
+
+Transmit a FD base (11bit) data frame without bit rate switch.
+This command is only active if the device is open in normal mode.
+
+* `iii`   Identifier in hex (000 - 7FF)
+* `l`     Data length code in hex (0 - F)
+* `dd`    Data byte value in hex (00 - FF)
+
+Example:
+- `d200900112233445566778899AABB[CR]`
+
+Sends a CANFD data frame with ID = 0x200 and 12 data bytes.
+
+Returns:
+- `z[CR]` for OK or BELL (Ascii 7) for ERROR.
+
+
+## Diiiiiiiildd...[CR]
+
+Transmit a FD extended (29bit) data frame without bit rate switch.
+This command is only active if the device is open in normal mode.
+
+* `iiiiiiii`   Identifier in hex (00000000 - 1FFFFFFF)
+* `l`          Data length code in hex (0 - F)
+* `dd`         Data byte value in hex (00 - FF)
+
+Example:
+- `D00000200900112233445566778899AABB[CR]`
+
+Sends a CANFD data frame with ID = 0x00000200 and 12 data bytes.
+
+Returns:
+- `Z[CR]` for OK or BELL (Ascii 7) for ERROR.
+
+
+## biiildd...[CR]
+
+Transmit a FD base (11bit) data frame with bit rate switch.
+This command is same as `d` except bit rate switch.
+
+
+## Biiiiiiiildd...[CR]
+
+Transmit a FD extended (29bit) data frame with bit rate switch.
+This command is same as `D` except bit rate switch.
 
 
 ## F[CR]
 
-Same as CAN232
+Read status flags.
+This command is only active if the CANFD channel is open.
 
-- Bit 0: Sets when CAN Tx buffer overflows.
-- Bit 1: Sets when CAN Rx buffer overflows.
-- Bit 2: Sets when a CAN error counter reaches warning level.
-- Bit 3: Sets when CAN frame is lost in the driver side.
-- Bit 4: Not supported.
-- Bit 5: Sets when a CAN error counter reaches error passive level.
-- Bit 6: Not supported.
-- Bit 7: Sets when a CAN error counter increments.
+Example:
+- `F[CR]`
 
-All flags are cleared by `O` or `F` command.
+Read status flags.
+
+Returns:
+- `Fxx[CR]` for OK or BELL (Ascii 7) for ERROR,
+where `xx` is a hex value with 8 status bits:
+
+0. Sets when CAN Tx buffer overflows.
+1. Sets when CAN Rx buffer overflows.
+2. Sets when a CAN error counter exceeds warning level (96).
+3. Sets when CAN frame is lost in the driver side.
+4. Not supported.
+5. Sets when a CAN error counter exceeds error passive level (127).
+6. Not supported.
+7. Sets when a CAN error counter increments.
+
+All flags are cleared after responding to the `F` command.
+They are also reset when the channel gets open by `O` command.
 Any stored error flag will turn both green and blue LED to constant on.
+
+For example, `F84[CR]` is responded when the device has detected bus error and the error counter is warning level.
+Or `F02[CR]` is returned when the device has been receiving too much CAN frames and some of them are lost before processed via USB.
 
 
 ## f[CR]
 
 Read detailed status.
-This command is only active if the CAN channel is open.
+This command is only active if the CANFD channel is open.
 
 Example:
 - `f[CR]`
@@ -242,7 +323,7 @@ Example:
 Read detailed status.
 
 Returns:
-`f:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- `f: <Some thing>=<Some value>[CR]` style information(s) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## Wn[CR]
@@ -250,26 +331,26 @@ Returns:
 Set filter mode.
 See acceptance filter for details.
 
-- `W0[CR]`: Dual filter mode (not supported)
-- `W1[CR]`: Single filter mode (not supported)
-- `W2[CR]`: Simple filter mode (default)
+- `W0`  Dual filter mode (not supported)
+- `W1`  Single filter mode (not supported)
+- `W2`  Simple filter mode (default)
 
 
-## MXXXXXXXX[CR]
+## Mxxxxxxxx[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB.
 See acceptance filter for details.
 
 
-## mXXXXXXXX[CR]
+## mxxxxxxxx[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB.
 See acceptance filter for details.
 
 
 ## V[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB.
 
 
 ## v[CR]
@@ -283,7 +364,7 @@ Example:
 Get detailed version information.
 
 Returns:
-`v:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- `v: <Some thing>=<Some value>[CR]` style information(s) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## I[CR]
@@ -297,11 +378,12 @@ Example:
 Get detailed CAN controller information.
 
 Returns:
-`IXYZZ` and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR, where X is 
+- `Ixyzz[CR]` for OK or BELL (Ascii 7) for ERROR,
+where `x`, `y` and `zz` are
 
-- `X`: Protocol (2 = ISO-CANFD)
-- `Y`: Reserved
-- `ZZ`: CAN clock in hex value (MHz)
+- `X`   Protocol (3 = ISO-CANFD)
+- `Y`   Reserved
+- `ZZ`  CAN clock in hex (MHz)
 
 
 ## i[CR]
@@ -315,39 +397,48 @@ Example:
 Get detailed CAN controller information.
 
 Returns:
-`i:`, `<Some thing>=<Some value>` style information(s) and CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- `i: <Some thing>=<Some value>[CR]` style information(s) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## N[CR]
 
-Get or set serial number of the device.
+Get serial number of the device.
+This command is active always.
 
-Example 1:
+Example:
 - `N[CR]`
 
 Get serial number.
-This command is active always.
 
-Returns 1:
-`N`, 4 bytes serial number and CR (Ascii 13) for OK (ex. `NA123[CR]`) or BELL (Ascii 7) for ERROR.
+Returns:
+- `Nxxxx[CR]` for OK (ex. `NA123[CR]`) or BELL (Ascii 7) for ERROR.
 
-Example 2:
+
+## Nxxxx[CR]
+
+Set serial number of the device.
+
+Example:
 - `NA123[CR]`
 
 Set serial number to `A123`.
 Digits 1-9 and letters A-F can be used for serial number.
 
-Returns 2:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+Returns:
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
-## Z[CR]
+## Zn[CR]
 
-Sets timestamp on/off for received frames only.
+Set timestamp on/off for received frames only.
+This command is only active if the CANFD channel is closed.
 
-- `Z0`: Timestamp off
-- `Z1`: Milli second timestamp (Reset to 0 at maximum 0xEA60 ms = 60,000 ms)
-- `Z2`: Micro second timestamp (Reset to 0 at maximum 0xFFFFFFFF us ~ 1 hour)
+Unlike CAN232 or CANUSB, this command itself does not write non-volatile memory.
+The time stamp mode is stored in non-volatile memory when auto startup feature is enabled by `Q` command.
+
+- `Z0`  Timestamp off
+- `Z1`  Milli second timestamp (Reset to 0 at maximum 0xEA60 ms = 60,000 ms)
+- `Z2`  Micro second timestamp (Reset to 0 at maximum 0xFFFFFFFF us ~ 1 hour)
 
 Example 1:
 - `Z0[CR]`
@@ -358,19 +449,20 @@ Example 2:
 - `Z2[CR]`
 
 Turn on the micro second time stamp feature (default).
-Four bytes time stamp (MAX: 0xFFFFFFFF) is attached behind data bytes of the frame.
+Four bytes time stamp is attached behind data bytes of the frame.
 
 Returns:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
-## zXYZZ[CR]
+## zxyzz[CR]
 
 Setup the reporting mechanism.
+This command is only active if the CANFD channel is closed.
 
-- `X`: Time stamp mode corresponding to `Z` command.
-- `Y`: Reserved
-- `ZZ`: bit4 - ESI, bit1 - Tx event, bit0 - Rx frame
+- `x`   Time stamp mode corresponding to `Z` command
+- `y`   Reserved
+- `zz`  bit4 - ESI, bit1 - Tx event, bit0 - Rx frame
 
 Example 1:
 - `z0001[CR]`
@@ -381,19 +473,19 @@ Example 2:
 - `z1012[CR]`
 
 Turn on Tx event with milli second time stamp and ESI.
-ESI bit is placed behind time stamp and `0` is used for error active and `1` for error passive.
+The ESI bit is placed behind time stamp and `0` is used for error active and `1` for error passive.
 No Rx frame is reported in this setting.
 
 
 Returns:
-CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
+- CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
 
 
 ## Q[CR]
 
-Same as CAN232
+Same as CAN232 and CANUSB
 
 Note:
-Settings for bit-rates (`S`, `s`, `Y` and `y`), filter (`W`, `M` and `m`) and report (`Z` and `z`) is recorded in non-volatile memory and automatically applied on every power on.
+- Settings for bit-rates (`S`, `s`, `Y` and `y`), filter (`W`, `M` and `m`) and report (`Z` and `z`) is stored in non-volatile memory and automatically applied on every power on.
 
 

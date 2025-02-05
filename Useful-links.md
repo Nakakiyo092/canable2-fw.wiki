@@ -1,20 +1,35 @@
-LAWICEL
+# CAN232 and CANUSB
+
+### LAWICEL AB
 * https://www.canusb.com/products/can232/
 * https://www.canusb.com/products/canusb/
 
-NXP
+### NXP
 * https://www.nxp.com/docs/en/data-sheet/SJA1000.pdf
 * https://www.nxp.com/docs/en/application-note/AN97076.pdf
 
-STMicroelectronics
-* https://www.st.com/en/embedded-software/stm32cubeg4.html?form=MG0AV3#documentation
-UM2570
-* https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1/documentation.html
-RM0440
-AN5348
 
-VECTOR
+# CANFD protocol
+
+### Vector
 * https://cdn.vector.com/cms/content/know-how/VJ/PDF/For_Beginners_CAN_CANFD.pdf (JP)
 
-GitHub
-* https://phryniszak.github.io/stm32g-fdcan/ Bit timing calculator
+
+# STMG4 documents
+
+### STMicroelectronics
+UM2570
+* https://www.st.com/en/embedded-software/stm32cubeg4.html?form=MG0AV3#documentation
+
+RM0440 and AN5348
+* https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1/documentation.html
+
+
+# Bit timing calculator
+
+### GitHub
+* https://phryniszak.github.io/stm32g-fdcan/
+
+### Kvaser
+* https://kvaser.com/support/calculators/bit-timing-calculator/
+

@@ -1,6 +1,7 @@
 # Summary table
 
 ```
+----------------------------------------------------------------------------------------------------
 CMD | SUPPORT | SYNTAX                 | DESCRIPTION
 ----------------------------------------------------------------------------------------------------
 'S' |   YES   |   Sn[CR]               | Setup with CANFD nominal bit-rates where n is 0-8.
@@ -57,6 +58,7 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
     |         |                        | Q0 Auto startup off
     |         |                        | Q1 Auto startup in normal mode
     |         |                        | Q2 Auto startup in listen only mode
+----------------------------------------------------------------------------------------------------
 ```
 Where `ii...`, `l` and `dd...` stands for (expressed in hexadecimal):
 - `ii...`: CAN ID

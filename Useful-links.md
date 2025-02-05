@@ -26,10 +26,11 @@ RM0440 and AN5348
 
 
 # Bit timing calculator
+Use 160MHz as FDCAN clock and `FDCAN_CLOCK_DIV1` as divider.
 
 ### GitHub
 * https://phryniszak.github.io/stm32g-fdcan/
 
 ### Kvaser
-* https://kvaser.com/support/calculators/bit-timing-calculator/
+* https://kvaser.com/support/calculators/can-fd-bit-timing-calculator/
 

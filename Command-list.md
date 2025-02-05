@@ -111,8 +111,9 @@ Example:
 - `s10460908[CR]`
 
 Setup CANFD nominal bit-rate to 125kbps and sampling point to 88.75%.
-
 This is the default setting when the device is powered on.
+
+See bit timing calculator in the link page for the relationship between these parameters and bit rate and bit timing.
 
 Returns:
 - CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.
@@ -157,6 +158,9 @@ Example:
 - `y021E0908[CR]`
 
 Setup CANFD data bit-rate to 2Mbps and sampling point to 77.50%.
+This is the default setting when the device is powered on.
+
+See bit timing calculator in the link page for the relationship between these parameters and bit rate and bit timing.
 
 Returns:
 - CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.

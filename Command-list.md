@@ -20,14 +20,14 @@ CMD | SUPPORT | SYNTAX                 | DESCRIPTION
 'L' |   YES   |   L[CR]                | Open the CANFD channel in listen only mode.
     |         |                        | Only receiving is enabled.
 'C' |   YES   |   C[CR]                | Close the CANFD channel.
-'r' |   YES   |   riiil[CR]            | Transmit a base (11bit) remote frame.
-'R' |   YES   |   Riiiiiiiil[CR]       | Transmit an extended (29bit) remote frame.
-'t' |   YES   |   tiiildd...[CR]       | Transmit a classical base (11bit) data frame.
-'T' |   YES   |   Tiiiiiiiildd...[CR]  | Transmit a classical extended (29bit) data frame.
-'d' |   YES+  |   diiildd...[CR]       | Transmit a FD base (11bit) data frame without bit rate switch.
-'D' |   YES+  |   Diiiiiiiildd...[CR]  | Transmit a FD extended (29bit) data frame without bit rate switch.
-'b' |   YES+  |   biiildd...[CR]       | Transmit a FD base (11bit) data frame with bit rate switch.
-'B' |   YES+  |   Biiiiiiiildd...[CR]  | Transmit a FD extended (29bit) data frame with bit rate switch.
+'r' |   YES   |   riiil[CR]            | Transmit a base remote frame.
+'R' |   YES   |   Riiiiiiiil[CR]       | Transmit an extended remote frame.
+'t' |   YES   |   tiiildd...[CR]       | Transmit a classical base data frame.
+'T' |   YES   |   Tiiiiiiiildd...[CR]  | Transmit a classical extended data frame.
+'d' |   YES+  |   diiildd...[CR]       | Transmit a FD base data frame without bit rate switch.
+'D' |   YES+  |   Diiiiiiiildd...[CR]  | Transmit a FD extended data frame without bit rate switch.
+'b' |   YES+  |   biiildd...[CR]       | Transmit a FD base data frame with bit rate switch.
+'B' |   YES+  |   Biiiiiiiildd...[CR]  | Transmit a FD extended data frame with bit rate switch.
 'P' |    -    |   P[CR]                | Poll incoming FIFO for CAN frames (single poll).
 'A' |    -    |   A[CR]                | Poll incoming FIFO for CAN frames (all pending frames).
 'F' |   YES   |   F[CR]                | Read status flags.

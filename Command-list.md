@@ -86,7 +86,7 @@ The hex (hexadecimal) values are expressed with capital letters.
 
 
 
-# Available ASCII commands
+# Available ascii commands
 
 
 ## Sn[CR]

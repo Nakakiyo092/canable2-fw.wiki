@@ -424,11 +424,14 @@ Returns:
 
 Set serial number of the device.
 
+- `xxxx`    The serial number in hex (0000 - FFFF)
+
+Digits 1-9 and letters A-F can be used for serial number.
+
 Example:
 - `NA123[CR]`
 
 Set serial number to `A123`.
-Digits 1-9 and letters A-F can be used for serial number.
 
 Returns:
 - CR (Ascii 13) for OK or BELL (Ascii 7) for ERROR.

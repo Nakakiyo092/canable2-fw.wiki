@@ -443,8 +443,8 @@ Unlike CAN232 or CANUSB, this command itself does not write non-volatile memory.
 The time stamp mode is stored in non-volatile memory when auto startup feature is enabled by `Q` command.
 
 - `Z0`  Timestamp off
-- `Z1`  Milli second timestamp (Reset to 0 at maximum 0xEA60 ms = 60,000 ms)
-- `Z2`  Micro second timestamp (Reset to 0 at maximum 0xFFFFFFFF us ~ 1 hour)
+- `Z1`  Milli second timestamp (Reset to 0 at 0xEA60 ms = 60,000 ms)
+- `Z2`  Micro second timestamp (Reset to 0 at 0xD693A400 us = 3600,000,000 us)
 
 Example 1:
 - `Z0[CR]`

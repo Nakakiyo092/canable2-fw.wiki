@@ -199,7 +199,7 @@ Close the channel, green LED is turned ON.
 ## riiil[CR]
 
 Transmit a base (11bit) remote frame.
-This command is only active if the device is open in normal mode.
+This command is only active if the device is open in normal mode and not bus off.
 
 * `iii`   Identifier in hex (000 - 7FF)
 * `l`     Data length code in hex (0 - F)
@@ -210,12 +210,12 @@ Example:
 Sends a CAN remote frame with ID = 0x100 and DLC = F (64bytes).
 
 Returns:
-- `z[CR]` for OK or BELL (Ascii 7) for ERROR.
+- `z[CR]` or `zr...[CR]` for OK or BELL (Ascii 7) for ERROR.
 
 ## Riiiiiiiil[CR]
 
 Transmit a extended (29bit) remote frame.
-This command is only active if the device is open in normal mode.
+This command is only active if the device is open in normal mode and not bus off.
 
 * `iiiiiiii`   Identifier in hex (00000000 - 1FFFFFFF)
 * `l`     Data length code in hex (0 - F)
@@ -226,7 +226,7 @@ Example:
 Sends a CAN remote frame with ID = 0x00000100 and DLC = F (64bytes).
 
 Returns:
-- `Z[CR]` for OK or BELL (Ascii 7) for ERROR.
+- `Z[CR]` or `ZR...[CR]` for OK or BELL (Ascii 7) for ERROR.
 
 
 ## tiiildd...[CR]
@@ -242,7 +242,7 @@ Same as CAN232 and CANUSB.
 ## diiildd...[CR]
 
 Transmit a FD base (11bit) data frame without bit rate switch.
-This command is only active if the device is open in normal mode.
+This command is only active if the device is open in normal mode and not bus off.
 
 * `iii`   Identifier in hex (000 - 7FF)
 * `l`     Data length code in hex (0 - F)
@@ -254,13 +254,13 @@ Example:
 Sends a CANFD data frame with ID = 0x200 and 12 data bytes.
 
 Returns:
-- `z[CR]` for OK or BELL (Ascii 7) for ERROR.
+- `z[CR]` or `zd...[CR]` for OK or BELL (Ascii 7) for ERROR.
 
 
 ## Diiiiiiiildd...[CR]
 
 Transmit a FD extended (29bit) data frame without bit rate switch.
-This command is only active if the device is open in normal mode.
+This command is only active if the device is open in normal mode and not bus off.
 
 * `iiiiiiii`   Identifier in hex (00000000 - 1FFFFFFF)
 * `l`          Data length code in hex (0 - F)
@@ -272,7 +272,7 @@ Example:
 Sends a CANFD data frame with ID = 0x00000200 and 12 data bytes.
 
 Returns:
-- `Z[CR]` for OK or BELL (Ascii 7) for ERROR.
+- `Z[CR]` or `ZD...[CR]` for OK or BELL (Ascii 7) for ERROR.
 
 
 ## biiildd...[CR]
